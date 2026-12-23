@@ -1,5 +1,5 @@
 import { readFile, mkdir, cp, writeFile } from 'node:fs/promises';
-import { webcrypto as c, createSign } from 'node:crypto';
+import { webcrypto as c, createHash, createSign } from 'node:crypto';
 import { parseDoc, parseShows, parseKinderRegel, kalender } from './parse.js';
 
 const env = process.env;
@@ -88,6 +88,13 @@ try {
   };
   await mkdir('dist', { recursive: true });
   await cp('site', 'dist', { recursive: true });
+  // Versionsnummer an Stil und Skript hängen, damit Browser nie alte und neue Dateien mischen
+  let seite = await readFile('dist/index.html', 'utf8');
+  for (const datei of ['stil.css', 'app.js']) {
+    const v = createHash('sha256').update(await readFile(`dist/${datei}`)).digest('hex').slice(0, 10);
+    seite = seite.replace(`"${datei}"`, `"${datei}?v=${v}"`);
+  }
+  await writeFile('dist/index.html', seite);
   await writeFile('dist/daten.json', JSON.stringify(await verschluessele(daten, passwort)));
   // Das Protokoll ist öffentlich: nur Anzahlen, keine Inhalte
   console.log(`Fertig: ${doc.abwesend.length} Abwesenheiten, ${shows.length} Shows, ${doc.hinweise.length} Hinweise.`);
