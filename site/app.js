@@ -87,12 +87,13 @@ function zeige(D) {
     })) : el('p', {}, `Für ${D.jahr} steht noch keine Show auf der Bandseite.`));
 
   const aus = el('output', { for: 'frage' });
+  const pruefe = (d) => aus.replaceChildren(...(D.tage[d] ? [el('strong', {}, `${lang.format(datum(d))}, KW ${kw(d)}`), ...urteil(d).map((x) => el('div', {}, x))] : []));
+  // Vorbelegt, weil die Datumsauswahl sonst im heutigen Monat aufgeht, auch wenn der vor dem Kalenderjahr liegt
+  const start = heute < `${D.jahr}-01-01` ? `${D.jahr}-01-01` : D.tage[heute] ? heute : '';
   const pruefen = el('section', { class: 'pruefen' }, el('h2', {}, 'Anfrage prüfen'),
     el('label', { for: 'frage' }, 'Datum der Anfrage'),
-    el('input', { id: 'frage', type: 'date', min: `${D.jahr}-01-01`, max: `${D.jahr}-12-31`, oninput: (e) => {
-      const d = e.target.value;
-      aus.replaceChildren(...(D.tage[d] ? [el('strong', {}, `${lang.format(datum(d))}, KW ${kw(d)}`), ...urteil(d).map((x) => el('div', {}, x))] : []));
-    } }), aus);
+    el('input', { id: 'frage', type: 'date', value: start, min: start || `${D.jahr}-01-01`, max: `${D.jahr}-12-31`, oninput: (e) => pruefe(e.target.value) }), aus);
+  pruefe(start);
 
   const leiste = el('div', { class: 'leiste', role: 'group', 'aria-label': 'Anzeige filtern' },
     D.namen.map((n) => el('button', { type: 'button', f: farbe(n), 'aria-pressed': 'true', onclick: (e) => {
