@@ -1,0 +1,52 @@
+name: Kalender aktualisieren
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # täglich 5:23 Uhr (Winter) bzw. 6:23 Uhr (Sommer)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kalender
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+      - run: node src/build.js
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          BOOKING_DOC: ${{ secrets.BOOKING_DOC }}
+          KINDER_REGEL: ${{ secrets.KINDER_REGEL }}
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      # GitHub schaltet Zeitpläne nach 60 Tagen ohne Commit ab. Darum einmal im Monat ein kleiner Commit.
+      - name: Zeitplan wach halten
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            date -u +%F > .zuletzt-aktiv
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .zuletzt-aktiv
+            git commit -m "Zeitplan wach halten"
+            git push
+          fi

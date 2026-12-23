@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bad Career Bandkalender</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<form id="tor" hidden>
+  <h1>Bad Career Bandkalender</h1>
+  <label for="pw">Bandpasswort</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <label class="haken"><input id="merken" type="checkbox" checked> Auf diesem Gerät merken</label>
+  <button>Kalender öffnen</button>
+  <p id="fehler" role="alert"></p>
+</form>
+<main id="app" hidden></main>
+<noscript>Der Kalender braucht JavaScript.</noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>

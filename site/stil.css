@@ -1,0 +1,88 @@
+@font-face { font-family: Roboto; src: url(roboto.woff) format("woff"); font-weight: 100 900; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --beton: #cfcfcc; --fuge: #b4b4b0; --weiss: #fff; --tinte: #1b1b1a; --leise: #51514d;
+  --belegt: #a9a9a4; --orange: #ee6c33;
+  --p0: #1f4e79; --p1: #1c6148; --p2: #7b2a5e; --p3: #7a4b00; --p4: #4b3f8f; --p5: #7d2a22;
+  --streifen: repeating-linear-gradient(135deg, var(--tinte) 0 2px, var(--weiss) 2px 5px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--beton); color: var(--tinte); font: 16px/1.45 Roboto, Arial, sans-serif; }
+h1, h2, h3 { font-stretch: 75%; font-weight: 800; line-height: 1.05; margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 2px; }
+
+#tor { max-width: 22rem; margin: 18vh auto 0; padding: 0 1.25rem; display: grid; gap: .6rem; }
+#tor h1 { font-size: 2.6rem; margin-bottom: 1rem; }
+#tor input[type=password] { padding: .7rem; border: 2px solid var(--tinte); background: var(--weiss); }
+.haken { display: flex; gap: .5rem; align-items: center; }
+#tor button { padding: .75rem; border: 0; background: var(--tinte); color: var(--weiss); font-weight: 700; cursor: pointer; }
+#fehler { margin: 0; min-height: 1.5em; font-weight: 600; }
+
+#app { max-width: 78rem; margin: 0 auto; padding: 1.5rem 1.25rem 9rem; }
+.kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 2rem; }
+.kopf h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); }
+.stand { margin: 0; color: var(--leise); }
+.stand.alt { color: var(--tinte); background: var(--orange); padding: .3rem .6rem; font-weight: 600; }
+
+.oben { display: grid; gap: 2rem 3rem; margin: 1.75rem 0 2.25rem; }
+@media (min-width: 52rem) { .oben { grid-template-columns: 1.3fr 1fr; } }
+h2 { font-size: 1.6rem; margin-bottom: .7rem; }
+.shows { list-style: none; margin: 0; padding: 0; }
+.shows li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0 .9rem; padding: .55rem 0; border-top: 1px solid var(--fuge); }
+.shows time { font-weight: 700; }
+.shows .ab { text-decoration: line-through; }
+.shows .vorbei { color: var(--leise); }
+.achtung { display: block; font-weight: 600; }
+.achtung::before { content: ""; display: inline-block; width: 1.1rem; height: .65rem; margin-right: .4rem; background: var(--streifen); border: 1px solid var(--tinte); }
+.achtung.voll::before { background: var(--belegt); }
+.pruefen input { width: 100%; padding: .65rem; border: 2px solid var(--tinte); background: var(--weiss); }
+.pruefen output { display: block; margin-top: .7rem; min-height: 3em; }
+.pruefen label { display: block; margin-bottom: .35rem; }
+
+.leiste { position: sticky; top: 0; z-index: 2; background: var(--beton); padding: .6rem 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; border-bottom: 2px solid var(--tinte); }
+.leiste button { min-height: 2.5rem; padding: .25rem .8rem; border: 2px solid var(--f, var(--tinte)); background: transparent; color: var(--tinte); font-weight: 600; cursor: pointer; }
+.leiste button[aria-pressed=true] { background: var(--f, var(--tinte)); color: var(--weiss); }
+.leiste .heute { margin-left: auto; border-color: transparent; text-decoration: underline; }
+.legende { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin: .9rem 0 1.5rem; padding: 0; list-style: none; font-size: .93rem; }
+.legende i { display: inline-block; width: 1.5rem; height: 1.1rem; vertical-align: -.2rem; margin-right: .4rem; border: 1px solid var(--fuge); background: var(--weiss); }
+.legende .weg { background: var(--belegt); } .legende .show { background: var(--orange); }
+.legende .kind { background: var(--streifen); }
+.legende .fragen { background: var(--weiss); border: 2px dashed var(--leise); }
+
+.jahr { display: grid; gap: 2.2rem 1.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.monat { scroll-margin-top: 5rem; }
+.monat h3 { font-size: 1.5rem; margin-bottom: .4rem; }
+.gitter { display: grid; grid-template-columns: 1.7rem repeat(7, minmax(0, 1fr)); gap: 2px; }
+.gitter > span { font-size: .8rem; color: var(--leise); text-align: center; }
+.gitter .kw { align-self: center; }
+.tag { position: relative; min-height: 3.35rem; padding: 2px 3px 9px; border: 0; background: var(--weiss); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.tag b { font-size: .88rem; line-height: 1.1; font-weight: 500; }
+.tag.we b { font-weight: 900; }
+.tag.weg { background: var(--belegt); }
+.tag.show { background: var(--orange); }
+.tag.kind::after { content: ""; position: absolute; inset: auto 0 0; height: 7px; background: var(--streifen); border-top: 1px solid var(--tinte); }
+.tag.vorbei { opacity: .45; }
+.tag.heute b { background: var(--tinte); color: var(--weiss); align-self: start; padding: 0 .3em; }
+.tag[aria-pressed=true] { outline: 3px solid var(--tinte); z-index: 1; }
+.wer { display: flex; flex-wrap: wrap; gap: 1px; }
+.wer i { font: 700 .72rem/1.05rem Roboto, Arial, sans-serif; min-width: 1.05rem; padding: 0 .12rem; text-align: center; background: var(--f); color: var(--weiss); }
+.wer i.evtl { background: var(--weiss); color: var(--f); box-shadow: inset 0 0 0 1.5px var(--f); }
+
+.personen { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.personen h2 { border-bottom: 4px solid var(--f); padding-bottom: .3rem; }
+.personen ul { margin: 0; padding: 0; list-style: none; }
+.personen li { padding: .35rem 0; }
+.personen small { display: block; font-size: .92rem; color: var(--leise); }
+.hinweise { margin-top: 2.5rem; background: var(--weiss); padding: 1rem 1.25rem; border-left: 8px solid var(--orange); }
+.hinweise ul { margin: 0; padding-left: 1.2rem; }
+.fuss { margin-top: 2.5rem; color: var(--leise); max-width: 65ch; }
+
+#detail { position: fixed; inset: auto 0 0; z-index: 3; background: var(--tinte); color: var(--weiss); padding: .9rem 1.25rem 1.1rem; }
+#detail > div { max-width: 75.5rem; margin: 0 auto; padding-right: 3rem; position: relative; }
+#detail h3 { font-size: 1.35rem; margin-bottom: .25rem; }
+#detail p { margin: .1rem 0; }
+#detail button { position: absolute; right: 0; top: -.2rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; font-size: 1.7rem; cursor: pointer; }
+#detail :focus-visible { outline-color: var(--weiss); }
+@media (max-width: 30rem) { #app { padding-inline: .75rem; } .leiste button { padding-inline: .55rem; } }
+@media print { .leiste, #detail, .pruefen { display: none; } body { background: #fff; } * { print-color-adjust: exact; } }
