@@ -97,5 +97,5 @@ h2 { font-size: 1.6rem; margin-bottom: .7rem; }
 #detail p { margin: .1rem 0; }
 #detail button { position: absolute; right: 0; top: -.2rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; font-size: 1.7rem; cursor: pointer; }
 #detail :focus-visible { outline-color: var(--weiss); }
-@media (max-width: 30rem) { #app { padding-inline: .75rem; } .leiste button { padding-inline: .55rem; } }
+@media (max-width: 30rem) { .monat { scroll-margin-top: 8rem; } #app { padding-inline: .75rem; } .leiste button { padding-inline: .55rem; } }
 @media print { .leiste, #detail, .pruefen { display: none; } body { background: #fff; } * { print-color-adjust: exact; } }
