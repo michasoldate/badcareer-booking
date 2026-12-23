@@ -125,6 +125,16 @@ function zeige(D) {
     jahr.append(el('section', { class: 'monat', id: 'm' + m }, el('h3', {}, monatF.format(datum(`${D.jahr}-${String(m + 1).padStart(2, '0')}-01`))), g));
   }
 
+  // Vergangene Monate sind zunächst eingeklappt
+  const vorbei = heute.startsWith(String(D.jahr)) ? [...jahr.children].slice(0, +heute.slice(5, 7) - 1) : [];
+  for (const m of vorbei) m.hidden = true;
+  const frueher = vorbei.length > 0 && el('button', { type: 'button', class: 'frueher', 'aria-expanded': 'false', onclick: (e) => {
+    const auf = vorbei[0].hidden;
+    for (const m of vorbei) m.hidden = !auf;
+    e.currentTarget.setAttribute('aria-expanded', auf);
+    e.currentTarget.textContent = auf ? 'Vergangene Monate ausblenden' : 'Vergangene Monate anzeigen';
+  } }, 'Vergangene Monate anzeigen');
+
   function male() {
     for (const [d, k] of Object.entries(knoepfe)) {
       const t = D.tage[d], w = wegAn(d), wt = datum(d).getUTCDay();
@@ -156,7 +166,7 @@ function zeige(D) {
       regel && el('li', {}, `Kinderfrei in ${regel.gerade ? 'ungeraden' : 'geraden'} KW`)));
   }));
 
-  $('app').replaceChildren(kopf, el('div', { class: 'oben' }, shows, pruefen), leiste, legende, jahr, personen,
+  $('app').replaceChildren(kopf, el('div', { class: 'oben' }, shows, pruefen), leiste, legende, frueher || '', jahr, personen,
     D.hinweise.length ? el('section', { class: 'hinweise' }, el('h2', {}, 'Im Booking-Doc prüfen'), el('ul', {}, D.hinweise.map((h) => el('li', {}, h)))) : '',
     el('p', { class: 'fuss' }, 'Vor jeder Zusage trotzdem nachfragen, Termine können sich ändern. Änderungen im Booking-Doc und auf der Shows-Seite erscheinen hier am nächsten Morgen. ',
       el('button', { type: 'button', onclick: () => { merke.setze(null); location.reload(); } }, 'Passwort vergessen lassen')), detail);
