@@ -8,6 +8,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--beton); color: var(--tinte); font: 16px/1.45 Roboto, Arial, sans-serif; }
 h1, h2, h3 { font-stretch: 75%; font-weight: 800; line-height: 1.05; margin: 0; }
 button, input { font: inherit; color: inherit; }
@@ -26,18 +27,20 @@ button, input { font: inherit; color: inherit; }
 .stand { margin: 0; color: var(--leise); }
 .stand.alt { color: var(--tinte); background: var(--orange); padding: .3rem .6rem; font-weight: 600; }
 
-.oben { display: grid; gap: 2rem 3rem; margin: 1.75rem 0 2.25rem; }
-@media (min-width: 52rem) { .oben { grid-template-columns: 1.3fr 1fr; } }
+.oben { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin: 1.75rem 0 2.25rem; }
+@media (min-width: 52rem) { .oben { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
 h2 { font-size: 1.6rem; margin-bottom: .7rem; }
 .shows { list-style: none; margin: 0; padding: 0; }
-.shows li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0 .9rem; padding: .55rem 0; border-top: 1px solid var(--fuge); }
+.shows li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); overflow-wrap: anywhere; gap: 0 .9rem; padding: .55rem 0; border-top: 1px solid var(--fuge); }
 .shows time { font-weight: 700; }
 .shows .ab { text-decoration: line-through; }
 .shows .vorbei { color: var(--leise); }
 .achtung { display: block; font-weight: 600; }
 .achtung::before { content: ""; display: inline-block; width: 1.1rem; height: .65rem; margin-right: .4rem; background: var(--streifen); border: 1px solid var(--tinte); }
 .achtung.voll::before { background: var(--belegt); }
-.pruefen input { width: 100%; padding: .65rem; border: 2px solid var(--tinte); background: var(--weiss); }
+/* Safari auf dem iPhone gibt Datumsfeldern sonst eine eigene Mindestbreite */
+.pruefen input { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 3rem; margin: 0; border-radius: 0; padding: .65rem; border: 2px solid var(--tinte); background: var(--weiss); }
+.pruefen input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .pruefen output { display: block; margin-top: .7rem; min-height: 3em; }
 .pruefen label { display: block; margin-bottom: .35rem; }
 
