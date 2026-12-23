@@ -177,10 +177,11 @@ async function oeffne(pw, still) {
   return false;
 }
 
+$('sichtbar').addEventListener('change', (e) => { $('pw').type = e.target.checked ? 'text' : 'password'; });
 $('tor').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('fehler').textContent = 'Wird geöffnet …';
-  const pw = $('pw').value.trim();
+  const pw = $('pw').value.normalize('NFKC').trim();
   if (await oeffne(pw)) merke.setze($('merken').checked ? pw : null);
 });
 const alt = merke.lies();

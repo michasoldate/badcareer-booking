@@ -11,7 +11,8 @@
 <form id="tor" hidden>
   <h1>Bad Career Bandkalender</h1>
   <label for="pw">Bandpasswort</label>
-  <input id="pw" type="password" autocomplete="current-password" required>
+  <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <label class="haken"><input id="sichtbar" type="checkbox"> Passwort anzeigen</label>
   <label class="haken"><input id="merken" type="checkbox" checked> Auf diesem Gerät merken</label>
   <button>Kalender öffnen</button>
   <p id="fehler" role="alert"></p>

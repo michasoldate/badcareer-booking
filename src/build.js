@@ -69,7 +69,7 @@ async function verschluessele(daten, passwort) {
 
 try {
   const { jahr, showsUrl } = JSON.parse(await readFile('config.json', 'utf8'));
-  const passwort = env.SITE_PASSWORD?.trim() ?? '';
+  const passwort = env.SITE_PASSWORD?.normalize('NFKC').trim() ?? '';
   if (passwort.length < 12) throw new Error('Secret SITE_PASSWORD fehlt oder ist kürzer als 12 Zeichen.');
   const regeln = parseKinderRegel(env.KINDER_REGEL);
   if (!regeln.length) throw new Error('Secret KINDER_REGEL fehlt.');
