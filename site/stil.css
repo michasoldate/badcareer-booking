@@ -1,8 +1,9 @@
 @font-face { font-family: Roboto; src: url(roboto.woff) format("woff"); font-weight: 100 900; font-stretch: 75% 100%; font-display: swap; }
 :root {
   --beton: #cfcfcc; --fuge: #b4b4b0; --weiss: #fff; --tinte: #1b1b1a; --leise: #51514d;
-  --belegt: #a9a9a4; --orange: #ee6c33;
-  --p0: #1f4e79; --p1: #1c6148; --p2: #7b2a5e; --p3: #7a4b00; --p4: #4b3f8f; --p5: #7d2a22;
+  --belegt: #bdbdb9; --orange: #ee6c33;
+  --frei: #4fc07a; --tausch: #cdebd4; --fragen: #f6e08a;
+  --p0: #1f4e79; --p1: #7d2a22; --p2: #7b2a5e; --p3: #7a4b00; --p4: #4b3f8f; --p5: #1c6148;
   --streifen: repeating-linear-gradient(135deg, var(--tinte) 0 2px, var(--weiss) 2px 5px);
 }
 * { box-sizing: border-box; }
@@ -46,9 +47,11 @@ h2 { font-size: 1.6rem; margin-bottom: .7rem; }
 .leiste .heute { margin-left: auto; border-color: transparent; text-decoration: underline; }
 .legende { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin: .9rem 0 1.5rem; padding: 0; list-style: none; font-size: .93rem; }
 .legende i { display: inline-block; width: 1.5rem; height: 1.1rem; vertical-align: -.2rem; margin-right: .4rem; border: 1px solid var(--fuge); background: var(--weiss); }
-.legende .weg { background: var(--belegt); } .legende .show { background: var(--orange); }
-.legende .kind { background: var(--streifen); }
-.legende .fragen { background: var(--weiss); border: 2px dashed var(--leise); }
+.legende i { position: relative; }
+.legende .frei { background: var(--frei); } .legende .weg { background: var(--belegt); border-color: var(--leise); }
+.legende .fragen { background: var(--fragen); } .legende .tausch { background: linear-gradient(var(--tausch) 55%, transparent 55%), var(--streifen); }
+.legende .show { background: var(--orange); }
+.legende .mikro { position: absolute; inset: 1px auto auto 50%; translate: -50%; width: .85rem; height: .85rem; }
 
 .jahr { display: grid; gap: 2.2rem 1.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
 .monat { scroll-margin-top: 5rem; }
@@ -58,9 +61,15 @@ h2 { font-size: 1.6rem; margin-bottom: .7rem; }
 .gitter .kw { align-self: center; }
 .tag { position: relative; min-height: 3.35rem; padding: 2px 3px 9px; border: 0; background: var(--weiss); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 .tag b { font-size: .88rem; line-height: 1.1; font-weight: 500; }
-.tag.we b { font-weight: 900; }
+.tag.we b, .tag.we.weg b { font-weight: 900; }
+.tag.frei { background: var(--frei); }
+.tag.frei b { font-weight: 700; }
+.tag.tausch { background: var(--tausch); }
+.tag.fragen { background: var(--fragen); }
 .tag.weg { background: var(--belegt); }
-.tag.show { background: var(--orange); }
+.tag.weg b { color: var(--leise); font-weight: 400; }
+.tag.show { background: var(--orange); box-shadow: inset 0 0 0 2px var(--tinte); }
+.tag .mikro { width: 1.45rem; height: 1.45rem; margin: 0 auto; flex: none; }
 .tag.kind::after { content: ""; position: absolute; inset: auto 0 0; height: 7px; background: var(--streifen); border-top: 1px solid var(--tinte); }
 .tag.vorbei { opacity: .45; }
 .tag.heute b { background: var(--tinte); color: var(--weiss); align-self: start; padding: 0 .3em; }

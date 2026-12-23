@@ -18,6 +18,13 @@ function el(tag, attr = {}, ...kinder) {
   return e;
 }
 
+// Mikrofon für Showtage
+const mikro = () => {
+  const t = document.createElement('template');
+  t.innerHTML = '<svg class="mikro" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="1.5" width="8" height="13" rx="4" fill="currentColor"/><path d="M4.5 10.5v1a7.5 7.5 0 0 0 15 0v-1M12 19v3.5M7.5 22.5h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  return t.content.firstChild;
+};
+
 const datum = (d) => new Date(d + 'T12:00:00Z');
 const fmt = (o) => new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', ...o });
 const kurz = fmt({ day: '2-digit', month: '2-digit' }), lang = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
@@ -96,11 +103,11 @@ function zeige(D) {
 
   const eltern = und([...new Set(Object.values(D.tage).flatMap((t) => t.kinder))]);
   const legende = el('ul', { class: 'legende' },
-    el('li', {}, el('i'), 'alle können'),
+    el('li', {}, el('i', { class: 'frei' }), 'frei, alle können'),
     el('li', {}, el('i', { class: 'weg' }), 'jemand kann nicht'),
-    el('li', {}, el('i', { class: 'fragen' }), 'Kürzel umrandet: vielleicht möglich'),
-    el('li', {}, el('i', { class: 'kind' }), `${eltern} nicht kinderfrei, Gig nur mit Tausch`),
-    el('li', {}, el('i', { class: 'show' }), 'Show gebucht'));
+    el('li', {}, el('i', { class: 'fragen' }), 'vielleicht möglich, nachfragen'),
+    el('li', {}, el('i', { class: 'tausch' }), `geht mit Tausch, ${eltern} nicht kinderfrei`),
+    el('li', {}, el('i', { class: 'show' }, mikro()), 'Show gebucht'));
 
   const knoepfe = {};
   const jahr = el('div', { class: 'jahr' });
@@ -121,11 +128,12 @@ function zeige(D) {
   function male() {
     for (const [d, k] of Object.entries(knoepfe)) {
       const t = D.tage[d], w = wegAn(d), wt = datum(d).getUTCDay();
-      k.className = ['tag', t.show != null ? 'show' : w.some((x) => !x.vielleicht) && 'weg', kinderAn && t.kinder.length && 'kind',
+      k.className = ['tag', t.show != null ? 'show' : w.some((x) => !x.vielleicht) ? 'weg' : w.length ? 'fragen' : kinderAn && t.kinder.length ? 'tausch' : 'frei',
+        kinderAn && t.kinder.length && 'kind',
         (wt === 0 || wt >= 5) && 'we', d < heute && 'vorbei', d === heute && 'heute'].filter(Boolean).join(' ');
       k.setAttribute('aria-label', `${lang.format(datum(d))}. ${urteil(d).join(' ')}`);
       k.setAttribute('aria-pressed', d === gewaehlt);
-      k.replaceChildren(el('b', {}, String(+d.slice(8))),
+      k.replaceChildren(el('b', {}, String(+d.slice(8))), ...(t.show != null ? [mikro()] : []),
         el('span', { class: 'wer' }, w.map((x) => el('i', { f: farbe(x.name), class: x.vielleicht ? 'evtl' : null }, kuerzel(x.name)))));
     }
   }
